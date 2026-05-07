@@ -1,0 +1,61 @@
+# ============================================
+# Dependabot 자동 업데이트 설정
+# - npm 패키지: 매주 월요일 PR 생성
+# - GitHub Actions: 매월 PR 생성
+# - 보안 취약점: 즉시 PR 생성 (Settings에서 별도 활성화)
+# ============================================
+version: 2
+updates:
+  # ─── npm 의존성 ─────────────────────────────────────
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Seoul"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "automated"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    # 관련 패키지를 그룹으로 묶어 PR 폭주 방지
+    groups:
+      next-react:
+        patterns:
+          - "next"
+          - "react*"
+          - "@types/react*"
+          - "eslint-config-next"
+      firebase:
+        patterns:
+          - "firebase*"
+          - "@firebase/*"
+      dev-tools:
+        patterns:
+          - "typescript"
+          - "eslint*"
+          - "prettier"
+          - "@types/*"
+          - "tailwindcss"
+          - "postcss"
+          - "autoprefixer"
+        exclude-patterns:
+          - "@types/react*"
+      testing:
+        patterns:
+          - "@playwright/*"
+          - "playwright"
+
+  # ─── GitHub Actions 워크플로우 ──────────────────────
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    labels:
+      - "github-actions"
+      - "automated"
+    commit-message:
+      prefix: "ci"

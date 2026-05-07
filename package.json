@@ -1,0 +1,44 @@
+{
+  "name": "saas-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "원철님 전용 Next.js 14 + Firebase SaaS 템플릿",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "test": "playwright test",
+    "preview:staging": "npm run build && firebase hosting:channel:deploy staging --project staging",
+    "preview:production": "npm run build && firebase hosting:channel:deploy preview --project production",
+    "deploy:staging": "npm run build && firebase deploy --project staging",
+    "deploy:production": "npm run build && firebase deploy --project production",
+    "emulators": "firebase emulators:start"
+  },
+  "dependencies": {
+    "next": "14.2.18",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "firebase": "10.14.1",
+    "firebase-admin": "^12.0.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "autoprefixer": "^10.4.0",
+    "eslint": "^8.0.0",
+    "eslint-config-next": "14.2.18",
+    "postcss": "^8.4.0",
+    "prettier": "^3.0.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
